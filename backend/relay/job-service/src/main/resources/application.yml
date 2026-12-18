@@ -3,6 +3,20 @@ server:
 spring:
   application:
     name: job-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/relay_jobs}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  web:
+    error:
+      include-message: always
+jwt:
+  # must be the same value as in user-service
+  secret: ${JWT_SECRET:relay-development-secret-change-me-please-32+}
 eureka:
   instance:
     hostname: localhost
